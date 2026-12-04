@@ -57,10 +57,7 @@ img { max-width: 100%; }
   border-bottom: 1px solid rgba(31, 43, 71, .7);
 }
 .brand { font: 700 17px var(--mono); text-decoration: none; display: flex; align-items: center; gap: 8px; }
-.brand-mark {
-  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px;
-  background: var(--grad); color: var(--bg); font-size: 14px;
-}
+.brand-mark { display: block; width: 36px; height: 36px; flex: none; margin-block: -4px; }
 .nav nav { display: flex; gap: clamp(10px, 2.4vw, 28px); align-items: center; }
 .nav nav a { font: 500 14px var(--mono); color: var(--muted); text-decoration: none; transition: color .2s; }
 .nav nav a:hover { color: var(--text); }
