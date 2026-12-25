@@ -189,7 +189,7 @@ h3 { margin: 0; font-size: 18px; letter-spacing: -0.01em; }
 .add { font-family: var(--mono); color: var(--green); font-weight: 700; }
 
 /* SUITES */
-.suites { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.suites { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .suite {
   display: flex; flex-direction: column; gap: 8px; padding: 22px; text-decoration: none;
   border: 1px solid var(--line); border-radius: var(--radius); background: rgba(17, 26, 46, .7);
