@@ -45,7 +45,7 @@
 
     for (const [name, t] of specs) {
       if (!alive()) return;
-      html += '    <span class="g">✓</span> ' + esc(name) + ' <span class="d">(' + t + ')</span>\n';
+      html += '<span class="spec"><span class="g">✓</span><span class="spec-name">' + esc(name) + '</span><span class="d">(' + t + ')</span></span>';
       term.innerHTML = html;
       await sleep(260);
     }
@@ -60,12 +60,28 @@
   runSuite();
   document.querySelector('.rerun').addEventListener('click', runSuite);
 
+  /* ---------- Mobile menu ---------- */
+  const header = document.querySelector('.nav');
+  const toggle = document.querySelector('.nav-toggle');
+  const setMenu = (open) => {
+    header.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  toggle.addEventListener('click', () => setMenu(!header.classList.contains('open')));
+  document.addEventListener('click', (e) => {
+    if (!header.contains(e.target) || e.target.closest('.nav a')) setMenu(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header.classList.contains('open')) { setMenu(false); toggle.focus(); }
+  });
+
   /* ---------- KPI counters ---------- */
   const counters = document.querySelectorAll('[data-count]');
   counters.forEach((el) => {
     const target = Number(el.dataset.count);
     if (reduceMotion) { el.textContent = target; return; }
     let n = 0;
+    el.textContent = n;
     const tick = () => {
       n += 1;
       el.textContent = n;
@@ -75,7 +91,7 @@
   });
 
   /* ---------- Scroll reveal ---------- */
-  const revealables = document.querySelectorAll('.section-head, .about-text, .principles li, .card, .stack, .release, .suite, .products, .bug-report');
+  const revealables = document.querySelectorAll('.section-head, .about-text, .principles li, .card, .stack, .release, .suite, .products, .project, .bug-report');
   if ('IntersectionObserver' in window && !reduceMotion) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {

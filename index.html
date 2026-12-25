@@ -30,11 +30,15 @@
   <header class="nav">
     <a class="brand" href="#top" aria-label="Ashif Reza, home"><svg class="brand-mark" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#E6F2EA" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M84 24L72 12M116 24L128 12"/><path d="M86 26H114L122 44H78Z"/><path d="M96 56H72L58 84L60 140L96 184Z"/><path d="M104 56H128L142 84L140 140L104 184Z"/><path d="M60 88H34M60 130L36 152M140 88H166M140 130L164 152"/></g><rect x="84" y="98" width="32" height="30" rx="4" fill="#3DDC84"/></svg><span>ashif<span class="dim">.reza</span></span></a>
     <nav aria-label="Sections">
-      <a href="#about">about</a>
-      <a href="#coverage">coverage</a>
-      <a href="#changelog">changelog</a>
-      <a href="#suites">suites</a>
+      <div class="nav-links" id="nav-links">
+        <a href="#about">about</a>
+        <a href="#coverage">coverage</a>
+        <a href="#changelog">changelog</a>
+        <a href="#suites">suites</a>
+        <a href="#projects">projects</a>
+      </div>
       <a href="#contact" class="nav-cta">contact</a>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
     </nav>
   </header>
 
@@ -50,19 +54,21 @@
           <a class="btn ghost" href="#suites">View test suites →</a>
         </div>
         <ul class="kpis" aria-label="Highlights">
-          <li><b data-count="3">0</b><span>+ years in QA</span></li>
-          <li><b data-count="3">0</b><span>QA teams joined</span></li>
-          <li><b data-count="7">0</b><span>products tested in prod</span></li>
+          <li><b><span data-count="3">3</span>+</b><span>years in QA</span></li>
+          <li><b data-count="3">3</b><span>QA teams joined</span></li>
+          <li><b data-count="7">7</b><span>products tested in prod</span></li>
         </ul>
       </div>
 
-      <div class="terminal" role="img" aria-label="A terminal running Ashif's test suite. All specs pass.">
+      <div class="terminal">
         <div class="term-bar">
           <i></i><i></i><i></i>
           <span>ashif@qa-lab: ~/career — wdio</span>
           <button class="rerun mono" type="button" aria-label="Re-run the test suite">↻ re-run</button>
         </div>
-        <pre class="term-body mono" id="term" aria-hidden="true"></pre>
+        <pre class="term-body mono" id="term" role="img" aria-label="A terminal running Ashif's test suite. All specs pass."><span class="g">➜</span> <span class="c">~/career</span> <span class="w">npx wdio run ./ashif-reza.conf.ts</span>
+
+<span class="d">Spec Files:</span>  <span class="g">1 passed</span>, 1 total <span class="d">(100% completed)</span></pre>
       </div>
     </section>
 
@@ -265,6 +271,70 @@
           <li><span>🎓</span>Pandoo</li>
           <li><span>📚</span>OctaApp</li>
         </ul>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <div class="section-head">
+        <p class="mono kicker">05 · describe('side-projects')</p>
+        <h2>Things I build after hours.</h2>
+      </div>
+      <div class="projects">
+        <article class="project">
+          <img class="shot" src="projects/neuron-reporter.webp" width="1120" height="630" loading="lazy" alt="neuron-reporter overview: 7 of 8 test cases passed, with pass rate, failure triage and run details">
+          <div class="project-body">
+            <span class="mono suite-type">🧠 open source · test tooling</span>
+            <h3>neuron-reporter</h3>
+            <p>A test report for UI automation in a single HTML file: steps, screenshots, failure triage, flaky-test detection and run-history trends. Works with Playwright, WebdriverIO, Appium, Maestro and anything that writes JUnit XML.</p>
+            <ul class="chips"><li>JavaScript</li><li>Node.js</li><li>GitHub Actions</li><li>Zero dependencies</li></ul>
+            <div class="project-links mono">
+              <a href="https://ashifreza.github.io/neuron-reporter/" target="_blank" rel="noopener" aria-label="View a sample neuron-reporter report">Sample report ↗</a>
+              <a href="https://github.com/ashifReza/neuron-reporter" target="_blank" rel="noopener" aria-label="neuron-reporter code on GitHub">Code ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="project">
+          <img class="shot" src="projects/stuck-in-me.webp" width="1120" height="630" loading="lazy" alt="Stuck In Me title screen: a masked boy in a dark, misty forest">
+          <div class="project-body">
+            <span class="mono suite-type">🎮 browser game</span>
+            <h3>Stuck In Me</h3>
+            <p>A boy, a curse and four levels of bad dreams. A browser remake of my original C++ game, with every character, sound and backdrop generated in code.</p>
+            <ul class="chips"><li>JavaScript</li><li>HTML5 Canvas</li><li>Web Audio</li></ul>
+            <div class="project-links mono">
+              <a href="https://ashifreza.github.io/StuckInMe-remake/" target="_blank" rel="noopener" aria-label="Play Stuck In Me, needs a keyboard">Play it (keyboard needed) ↗</a>
+              <a href="https://github.com/ashifReza/StuckInMe-remake" target="_blank" rel="noopener" aria-label="Stuck In Me code on GitHub">Code ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="project">
+          <img class="shot" src="projects/newsly.webp" width="1120" height="630" loading="lazy" alt="Three Newsly screens: welcome, weather with air quality, and world markets">
+          <div class="project-body">
+            <span class="mono suite-type">📰 android app</span>
+            <h3>Newsly</h3>
+            <p>A calm news reader that puts world and local headlines side by side, with offline reading, weather, air quality and markets. Top stories are ranked by how widely outlets cover them.</p>
+            <ul class="chips"><li>Kotlin</li><li>Jetpack Compose</li><li>Room</li><li>WorkManager</li></ul>
+            <div class="project-links mono">
+              <a href="https://github.com/ashifReza/newsly" target="_blank" rel="noopener" aria-label="Newsly code on GitHub">Code ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="shot shot-chase mono" aria-hidden="true">
+            <span class="chase-title">RELENTLESS</span>
+            <span class="chase-bar"><i></i></span>
+            <span class="chase-note">danger rising · don't look back</span>
+          </div>
+          <div class="project-body">
+            <span class="mono suite-type">👁️ horror game · prototype</span>
+            <h3>Relentless <span class="aka">(DahakaReturns)</span></h3>
+            <p>A first-person chase game inspired by the Dahaka in Prince of Persia: Warrior Within. The pursuer follows your exact trail and adjusts its speed to stay right behind you. One level is built so far.</p>
+            <ul class="chips"><li>Unreal Engine 5</li><li>C++</li><li>Python</li></ul>
+            <div class="project-links mono">
+              <a href="https://github.com/ashifReza/DahakaReturns" target="_blank" rel="noopener" aria-label="Relentless code on GitHub">Code ↗</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
