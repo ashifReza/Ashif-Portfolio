@@ -1,5 +1,5 @@
-/* The terminal and the game screenshot keep the dark colors in light mode */
-:root, .terminal, .shot-chase {
+/* The game screenshot keeps the dark colors in light mode */
+:root, .shot-chase {
   --bg: #0b1020;
   --bg-rgb: 11 16 32;
   --bg-2-rgb: 15 23 48;
@@ -7,6 +7,8 @@
   --panel: #111a2e;
   --line: #1f2b47;
   --text: #e6edf7;
+  --term-text: #c9d4e5;
+  --term-strong: #f1f5f9;
   --muted: #8b9bb4;
   --dim: #7a89a4;
   --cyan: #22d3ee;
@@ -30,6 +32,8 @@
   --panel-rgb: 255 255 255;
   --line: #d5deea;
   --text: #0f172a;
+  --term-text: #334155;
+  --term-strong: #0f172a;
   --muted: #475569;
   --dim: #5b6a80;
   --cyan: #0e7490;
@@ -139,7 +143,8 @@ h1 { font-size: clamp(38px, 5.6vw, 68px); line-height: 1.04; letter-spacing: -0.
   box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .7), 0 0 0 1px rgba(34, 211, 238, .05), 0 0 60px -20px rgba(34, 211, 238, .25);
   overflow: hidden; min-width: 0;
 }
-:root[data-theme="light"] .terminal { box-shadow: 0 30px 60px -25px rgba(15, 23, 42, .45); }
+:root[data-theme="light"] .terminal { background: var(--panel); box-shadow: 0 30px 60px -25px rgba(15, 23, 42, .3); }
+:root[data-theme="light"] .term-bar { background: rgb(var(--bg-2-rgb)); }
 .term-bar { display: flex; align-items: center; gap: 8px; padding: 12px 14px; background: var(--panel); border-bottom: 1px solid var(--line); }
 .term-bar i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
 .term-bar i:nth-child(2) { background: #febc2e; }
@@ -152,10 +157,10 @@ h1 { font-size: clamp(38px, 5.6vw, 68px); line-height: 1.04; letter-spacing: -0.
 .rerun:hover { border-color: var(--cyan); }
 .term-body {
   margin: 0; padding: 18px 20px 22px; min-height: 430px; font-size: 13.5px; line-height: 1.75;
-  color: #c9d4e5; white-space: pre-wrap; word-break: break-word; overflow-x: auto;
+  color: var(--term-text); white-space: pre-wrap; word-break: break-word; overflow-x: auto;
 }
 .term-body .c { color: var(--cyan); } .term-body .g { color: var(--green); } .term-body .y { color: var(--amber); }
-.term-body .p { color: var(--pink); } .term-body .d { color: var(--dim); } .term-body .w { color: #f1f5f9; font-weight: 700; }
+.term-body .p { color: var(--pink); } .term-body .d { color: var(--dim); } .term-body .w { color: var(--term-strong); font-weight: 700; }
 .spec { display: flex; gap: 1ch; padding-left: 4ch; }
 .spec-name { flex: 1; min-width: 0; }
 .caret { display: inline-block; width: 8px; height: 1.1em; background: var(--cyan); vertical-align: -3px; animation: blink 1s steps(1) infinite; }
