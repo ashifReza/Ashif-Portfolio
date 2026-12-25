@@ -60,6 +60,24 @@
   runSuite();
   document.querySelector('.rerun').addEventListener('click', runSuite);
 
+  /* ---------- Light and dark mode ---------- */
+  const root = document.documentElement;
+  const themeButton = document.querySelector('.theme-toggle');
+  const setTheme = (theme) => {
+    const light = theme === 'light';
+    if (light) root.dataset.theme = 'light'; else delete root.dataset.theme;
+    document.querySelector('meta[name="theme-color"]').content = light ? '#f5f7fb' : '#0b1020';
+    themeButton.title = 'Switch to ' + (light ? 'dark' : 'light') + ' mode';
+    themeButton.setAttribute('aria-label', themeButton.title);
+  };
+  setTheme(root.dataset.theme);
+  themeButton.addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    setTheme(next);
+    // Saving fails when the browser blocks storage; the button still works for this visit
+    try { localStorage.setItem('theme', next); } catch {}
+  });
+
   /* ---------- Mobile menu ---------- */
   const header = document.querySelector('.nav');
   const toggle = document.querySelector('.nav-toggle');
