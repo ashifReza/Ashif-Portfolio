@@ -195,6 +195,7 @@ h3 { margin: 0; font-size: 18px; letter-spacing: -0.01em; }
   border: 1px solid var(--line); border-radius: var(--radius); background: rgba(17, 26, 46, .7);
   transition: transform .25s, border-color .25s, background .25s;
 }
+.suite.featured { grid-column: 1 / -1; border-color: rgba(52, 211, 153, .45); }
 .suite:hover { transform: translateY(-4px); border-color: var(--green); background: rgba(17, 26, 46, .95); }
 .suite:hover h3 { color: var(--green); }
 .suite-type { font-size: 12px; color: var(--muted); }
